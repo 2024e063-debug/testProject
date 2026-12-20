@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ポケモン図鑑</title>
+</head>
+<body>
+    <h1>ポケモン図鑑</h1>
+
+    <form action="" method="get">
+        <label for="name">ポケモンの名前：</label>
+        <input type="text" name="name" id="name" placeholder="例：pikachu">
+        <button type="submit">検索</button>
+    </form>
+
+    <h2>{{ pokemon.name }}</h2>
+
+    <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.name }}">
+
+    <p>図鑑番号：{{ pokemon.id }}</p>
+    <p>身長：{{ pokemon.height }}（デシメートル）</p>
+    <p>体重：{{ pokemon.weight }}（ヘクトグラム）</p>
+
+    <p>タイプ：
+        {% for type in pokemon.types %}
+            {{ type.type.name }}
+        {% endfor %}
+    </p>
+
+    <p><a href="/weather/">天気予報に戻る</a></p>
+</body>
+</html>

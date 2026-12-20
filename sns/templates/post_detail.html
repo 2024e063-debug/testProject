@@ -1,0 +1,62 @@
+
+
+{% extends 'main/base.html' %}
+
+{% block title %}投稿詳細{% endblock %}
+
+{% block content %}
+
+<h1>投稿詳細</h1>
+
+<div class="card mb-3">
+    <div class="card-header">
+        {{ post.author.username }}
+    </div>
+
+    <div class="card-body">
+        <p class="card-text">{{ post.content|linebreaksbr }}</p>
+    </div>
+
+    <div class="card-footer text-muted">
+        {{ post.created_at }}
+    </div>
+
+    <div class="card-footer">
+        <a href="{% url 'timeline' %}" class="btn btn-outline-secondary">一覧へ</a>
+
+        {% if user == post.author %}
+            <a href="{% url 'post_edit' post.pk %}" class="btn btn-primary">編集</a>
+            <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">削除</a>
+        {% endif %}
+    </div>
+</div>
+
+<h2>いいね</h2>
+<a href="{% url 'like_post' post.pk %}" class="btn btn-outline-danger">♡ いいね</a>
+<span>{{ post.likes.count }}</span>
+
+<hr>
+
+<h2>コメント</h2>
+
+{% if user.is_authenticated %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">コメントする</button>
+    </form>
+{% else %}
+    <p>コメントするにはログインしてください。</p>
+{% endif %}
+
+{% for comment in post.comments.all %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <strong>{{ comment.author.username }}</strong>
+            <p class="card-text">{{ comment.text|linebreaksbr }}</p>
+        </div>
+    </div>
+{% endfor %}
+
+{% endblock content %}
+

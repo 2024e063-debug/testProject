@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>投稿編集</title>
+</head>
+<body>
+    <h1>投稿を編集</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">編集</button>
+    </form>
+
+    <p><a href="{% url 'post_detail' post.pk %}">キャンセル</a></p>
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+
+{% extends 'main/base.html' %}
+
+{% block title %}タイムライン{% endblock %}
+
+{% block content %}
+
+{% if user.is_authenticated %}
+    <p>こんにちは、{{ user.username }} さん</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-secondary">ログアウト</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}" class="btn btn-primary">ログイン</a>
+{% endif %}
+
+<h1 class="mt-4">タイムライン</h1>
+{% if query %}
+    <h2>「{{ query }}」の検索結果</h2>
+{% endif %}
+<form method="get">
+    <input type="text" name="q" placeholder="投稿を検索"
+           value="{{ query|default:'' }}">
+    <button type="submit">検索</button>
+</form>
+
+<a href="{% url 'post_create' %}" class="btn btn-primary mb-3">新規投稿</a>
+
+{% for post in posts %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ post.author.username }}</h5>
+            <p class="card-text">{{ post.content }}</p>
+            <p><small class="text-muted">{{ post.created_at }}</small></p>
+
+            <a href="{% url 'post_detail' post.pk %}" class="btn btn-outline-primary">続きを読む</a>
+
+            <button class="like-button btn btn-outline-danger" data-pk="{{ post.pk }}">
+                ♡ いいね
+            </button>
+
+            <span id="like-count-{{ post.pk }}">
+                {{ post.like_count }}
+            </span>
+        </div>
+    </div>
+{% endfor %}
+{% if not posts %}
+    <p>該当する投稿はありませんでした。</p>
+{% endif %}
+<script>
+    document.querySelectorAll('.like-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const postId = this.dataset.pk;
+
+            fetch(`/post/${postId}/like/`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById(`like-count-${postId}`).textContent = data.count;
+                    this.textContent = data.liked ? '♥ いいね' : '♡ いいね';
+                });
+        });
+    });
+</script>
+
+{% endblock %}

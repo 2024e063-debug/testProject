@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>天気予報</title>
+</head>
+<body>
+    <h1>{{ city_name }}の天気</h1>
+    <form action="" method="get">
+    <label for="city">都市を選択：</label>
+    <select name="city" id="city">
+    <option value="Kanazawa" {% if city_name == 'Kanazawa' %}selected{% endif %}>金沢</option>
+    <option value="Tokyo" {% if city_name == 'Tokyo' %}selected{% endif %}>東京</option>
+    <option value="Osaka" {% if city_name == 'Osaka' %}selected{% endif %}>大阪</option>
+    <option value="Sapporo" {% if city_name == 'Sapporo' %}selected{% endif %}>札幌</option>
+    <option value="Naha" {% if city_name == 'Naha' %}selected{% endif %}>那覇</option>
+</select>
+    <button type="submit">検索</button>
+</form>
+
+    <p>気温：{{ weather.temperature }} ℃</p>
+    <p>風速：{{ weather.windspeed }} km/h</p>
+    <p>風向：{{ weather.winddirection }} °</p>
+    <p>観測時刻：{{ weather.time }}</p>
+
+</body>
+</html>
